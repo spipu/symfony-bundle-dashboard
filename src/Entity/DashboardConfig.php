@@ -14,13 +14,15 @@ declare(strict_types=1);
 namespace Spipu\DashboardBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
-use Spipu\UiBundle\Entity\TimestampableTrait;
+use Spipu\CoreBundle\Entity\EntityInterface;
+use Spipu\CoreBundle\Entity\TimestampableInterface;
+use Spipu\CoreBundle\Entity\TimestampableTrait;
 
 #[ORM\Entity(repositoryClass: 'Spipu\DashboardBundle\Repository\DashboardConfigRepository')]
 #[ORM\HasLifecycleCallbacks]
 #[ORM\Table(name: "spipu_dashboard_config")]
 #[ORM\UniqueConstraint(name: "UNIQ_DASHBOARD_CONFIG", columns: ["user_identifier", "name"])]
-class DashboardConfig implements DashboardInterface
+class DashboardConfig implements DashboardInterface, EntityInterface, TimestampableInterface
 {
     use TimestampableTrait;
 
