@@ -51,7 +51,7 @@ class WidgetConfiguration {
         let widgetItem = this.getWidgetItem(widgetIdentifier);
 
         widgetItem.find('button[data-widget-role="validate-configuration"]').on('click', () => {
-            widgetItem.find(`#modalConfiguration${widgetIdentifier}`).modal('hide');
+            bootstrap.Modal.getOrCreateInstance(document.getElementById(`modalConfiguration${widgetIdentifier}`)).hide();
 
             let form = widgetItem.find('form[data-widget-role="configuration-form"]');
             let values = {};

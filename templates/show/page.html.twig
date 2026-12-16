@@ -5,6 +5,6 @@
     {% for row in manager.screen.rows %}
         {% include manager.definition.templateShowRow with {'manager': manager, 'row': row } %}
     {% else %}
-        <p class="fs-16 m-0 align-center">{{ 'spipu.dashboard.dashboard.empty'|trans }}</p>
+        <p class="m-0 text-center">{{ 'spipu.dashboard.dashboard.empty'|trans }}</p>
     {% endfor %}
 </div>

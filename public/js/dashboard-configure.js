@@ -701,7 +701,7 @@ class DashboardConfigure {
         }
 
         if (specificDisplay) {
-            $("#type-specific .type-selector").html('<i class="fa fa-2x fa-' + specificDisplay + '"></i>');
+            $("#type-specific .type-selector").html('<i class="fa-solid fa-2x fa-' + specificDisplay + '"></i>');
             $("#type-specific").show();
         } else {
             $("#type-specific .type-selector").html('');
