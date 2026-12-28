@@ -37,7 +37,7 @@ class DashboardConfig implements DashboardInterface, EntityInterface, Timestampa
     protected ?string $name = null;
 
     #[ORM\Column(type: "json", nullable: true)]
-    protected array $content = [];
+    protected ?array $content = [];
 
     #[ORM\Column(length: 255)]
     private ?string $userIdentifier = null;
@@ -75,7 +75,7 @@ class DashboardConfig implements DashboardInterface, EntityInterface, Timestampa
 
     public function getContent(): array
     {
-        $content = $this->content;
+        $content = $this->content ?? [];
 
         if (!array_key_exists('rows', $content)) {
             $content = ['rows' => []];
